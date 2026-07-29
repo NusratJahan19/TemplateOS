@@ -7,6 +7,24 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
   <style>
+    @font-face {
+      font-family: 'Aquire';
+      src: url('fonts/Aquire-BW0ox.otf') format('opentype');
+      font-weight: 400;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Aquire';
+      src: url('fonts/AquireBold-8Ma60.otf') format('opentype');
+      font-weight: 700;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Aquire';
+      src: url('fonts/AquireLight-YzE0o.otf') format('opentype');
+      font-weight: 300;
+      font-style: normal;
+    }
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
     :root {
@@ -354,6 +372,23 @@
       max-width: 580px;
       margin: 0 auto 40px;
       line-height: 1.7;
+    }
+
+    .powered-by {
+      font-size: .85rem;
+      color: var(--text-secondary);
+      margin-bottom: 32px;
+      letter-spacing: 0.5px;
+    }
+
+    .powered-by .powered-name {
+      font-family: 'Aquire', sans-serif;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: 1.5px;
     }
 
     .hero-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
@@ -801,6 +836,7 @@
       <div class="badge">&#9889; AI-powered · Ship in minutes</div>
       <h1>Landing pages that<br/><span class="gradient">convert on autopilot</span></h1>
       <p>Premium AI-generated templates designed for startups, SaaS, and modern brands. Zero design skills required.</p>
+      <div class="powered-by">Powered by <span class="powered-name">Nusrat Jahan</span></div>
       <div class="hero-actions">
         <a href="templates.html" class="btn btn-primary">✦ Browse Templates</a>
         <a href="#preview" class="btn btn-secondary">Live Preview</a>
