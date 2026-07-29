@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reviews — TemplateOS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #0a0a0f;
+      --bg-card: #111118;
+      --bg-elevated: #181822;
+      --border: #1e1e2e;
+      --text: #e4e4ed;
+      --text-secondary: #8a8a9e;
+      --accent: #6c5ce7;
+      --accent2: #00d4aa;
+      --radius: 14px;
+      --max-w: 1200px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 40px;
+    }
+
+    .logo { font-size: 1.4rem; font-weight: 800; letter-spacing: -.5px; }
+    .logo span { color: var(--accent2); }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 22px;
+      border-radius: 100px;
+      font-size: .88rem;
+      font-weight: 500;
+      color: var(--text);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      transition: background .25s, border-color .25s;
+    }
+    .back-btn:hover { background: #222236; border-color: rgba(108,92,231,.25); }
+
+    .page-hero { text-align: center; padding: 40px 0 60px; }
+    .page-hero h1 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; margin-bottom: 12px; }
+    .page-hero p { color: var(--text-secondary); font-size: 1.05rem; max-width: 580px; margin: 0 auto; }
+
+    .stats-row {
+      display: flex;
+      justify-content: center;
+      gap: 60px;
+      padding: 40px 0 60px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 60px;
+    }
+    .stats-row div { text-align: center; }
+    .stats-row strong { display: block; font-size: 2rem; font-weight: 700; }
+    .stats-row span { font-size: .88rem; color: var(--text-secondary); }
+
+    .review-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      padding-bottom: 100px;
+    }
+
+    .review-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      transition: border-color .3s, transform .3s, box-shadow .3s;
+    }
+    .review-card:hover {
+      border-color: rgba(108,92,231,.2);
+      transform: translateY(-3px);
+      box-shadow: 0 16px 48px rgba(0,0,0,.4);
+    }
+
+    .review-stars { color: #f5b342; font-size: .9rem; margin-bottom: 12px; }
+    .review-card > p { font-size: .9rem; line-height: 1.7; color: var(--text); margin-bottom: 20px; }
+
+    .review-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .review-avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: .9rem; color: #fff; flex-shrink: 0;
+    }
+    .review-author strong { display: block; font-size: .9rem; font-weight: 600; }
+    .review-author span { font-size: .8rem; color: var(--text-secondary); }
+
+    @property --angle {
+      syntax: '<angle>'; inherits: true; initial-value: 0deg;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 36px;
+      border-radius: 100px;
+      font-weight: 600;
+      font-size: .95rem;
+      cursor: pointer;
+      border: none;
+      text-decoration: none;
+      transition: transform .25s, box-shadow .25s;
+      will-change: transform;
+    }
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-primary {
+      position: relative;
+      background: #0a0a0f;
+      color: #fff;
+      isolation: isolate;
+      border: none;
+    }
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: conic-gradient(from var(--angle), #4285f4, #9b72cb, #d96570, #f9ab00, #34a853, #4285f4);
+      animation: rotateGlow 3s linear infinite;
+      z-index: -1;
+      filter: blur(6px);
+    }
+    .btn-primary::after {
+      content: '';
+      position: absolute;
+      inset: 2px;
+      border-radius: inherit;
+      background: #0a0a0f;
+      z-index: -1;
+    }
+    .btn-primary:hover { box-shadow: 0 0 24px rgba(66,133,244,.25), 0 0 48px rgba(155,114,203,.15); }
+    @keyframes rotateGlow { to { --angle: 360deg; } }
+
+    .cta-section { padding: 60px 0 100px; text-align: center; }
+    .cta-box {
+      background: linear-gradient(135deg, rgba(108,92,231,.08), rgba(0,212,170,.05));
+      border: 1px solid rgba(108,92,231,.2);
+      border-radius: 24px;
+      padding: 80px 40px;
+    }
+    .cta-box h2 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; margin-bottom: 16px; }
+    .cta-box p { color: var(--text-secondary); max-width: 520px; margin: 0 auto 36px; font-size: 1.05rem; }
+    .cta-box .btn-group { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+    footer { margin-top: auto; border-top: 1px solid var(--border); padding: 32px 0; text-align: center; }
+    footer p { font-size: .85rem; color: var(--text-secondary); }
+
+    @media (max-width: 1024px) { .review-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 768px) {
+      .top-bar { flex-direction: column; gap: 16px; text-align: center; }
+      .review-grid { grid-template-columns: 1fr; }
+      .stats-row { gap: 32px; flex-wrap: wrap; }
+      .stats-row strong { font-size: 1.5rem; }
+      .cta-box { padding: 48px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="top-bar">
+      <div class="logo">Template<span>OS</span></div>
+      <a href="index.html" class="back-btn">&larr; Back to Home</a>
+    </div>
+
+    <div class="page-hero">
+      <h1>Loved by 12,000+ creators</h1>
+      <p>See why founders, designers, and marketers choose TemplateOS to ship faster and convert better.</p>
+    </div>
+
+    <div class="stats-row">
+      <div><strong>12k</strong><span>Creators</span></div>
+      <div><strong>4.9</strong><span>Avg. Rating</span></div>
+      <div><strong>850+</strong><span>Templates</span></div>
+      <div><strong>23%</strong><span>Avg. Conv. Lift</span></div>
+    </div>
+
+    <div class="review-grid">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p>"Cut my landing page build time from 3 days to 20 minutes. The AI output is genuinely impressive — I barely tweaked anything."</p>
+        <div class="review-author">
+          <div class="review-avatar">JM</div>
+          <div><strong>Jenna Morales</strong><span>Founder, Pulley</span></div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p>"We redesigned our entire SaaS landing page in an afternoon. The conversion-optimized structure moved our sign-up rate by 23%."</p>
+        <div class="review-author">
+          <div class="review-avatar">AK</div>
+          <div><strong>Atul Kapoor</strong><span>CEO, Metrix</span></div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p>"I've tried every template marketplace out there. TemplateOS is the first one where the code actually matches the preview perfectly."</p>
+        <div class="review-author">
+          <div class="review-avatar">SL</div>
+          <div><strong>Sarah Lim</strong><span>Design Lead, Ramp</span></div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p>"We used to spend weeks on landing pages. Now we generate, tweak, and deploy in a single day. Game changer for our agency."</p>
+        <div class="review-author">
+          <div class="review-avatar">MR</div>
+          <div><strong>Marcus Reed</strong><span>Creative Director, Base</span></div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★☆</div>
+        <p>"The AI understands context better than any tool I've tried. It nailed our brand voice on the first try. The code quality is stunning."</p>
+        <div class="review-author">
+          <div class="review-avatar">PW</div>
+          <div><strong>Priya Walsh</strong><span>Indie Hacker</span></div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p>"TemplateOS replaced our entire design workflow. We ship 5x faster, our conversion rates are up, and our developers love the clean exports."</p>
+        <div class="review-author">
+          <div class="review-avatar">DT</div>
+          <div><strong>David Tran</strong><span>CTO, Orbit</span></div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p>"The mobile responsiveness alone is worth it. Every template looks flawless on every device — no tweaking needed. Huge time saver."</p>
+        <div class="review-author">
+          <div class="review-avatar">EL</div>
+          <div><strong>Emma Liu</strong><span>Product Designer</span></div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p>"I've launched 4 startups this year using TemplateOS. Each landing page took less than an hour from idea to deployment. Incredible."</p>
+        <div class="review-author">
+          <div class="review-avatar">RJ</div>
+          <div><strong>Ryan Jacobs</strong><span>Serial Entrepreneur</span></div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★☆</div>
+        <p>"The collaboration features are a lifesaver. My team reviews live previews and leaves inline comments — no more back-and-forth emails."</p>
+        <div class="review-author">
+          <div class="review-avatar">NK</div>
+          <div><strong>Nina Kapoor</strong><span>Marketing Lead, Drift</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-box">
+        <h2>Ready to join them?</h2>
+        <p>Start shipping beautiful, high-converting landing pages in minutes — not days.</p>
+        <div class="btn-group">
+          <a href="get-started.html" class="btn btn-primary">✦ Get Started Free</a>
+          <a href="templates.html" class="btn btn-secondary">Browse Templates</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container"><p>&copy; 2026 TemplateOS. All rights reserved.</p></div>
+  </footer>
+
+</body>
+</html>

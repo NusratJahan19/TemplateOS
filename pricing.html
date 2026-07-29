@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pricing — TemplateOS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #0a0a0f;
+      --bg-card: #111118;
+      --bg-elevated: #181822;
+      --border: #1e1e2e;
+      --text: #e4e4ed;
+      --text-secondary: #8a8a9e;
+      --accent: #6c5ce7;
+      --accent-glow: rgba(108, 92, 231, .35);
+      --accent2: #00d4aa;
+      --radius: 14px;
+      --radius-sm: 8px;
+      --max-w: 1200px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ---- top bar ---- */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 40px;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: -.5px;
+    }
+
+    .logo span { color: var(--accent2); }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 22px;
+      border-radius: 100px;
+      font-size: .88rem;
+      font-weight: 500;
+      color: var(--text);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      text-decoration: none;
+      transition: background .25s, border-color .25s;
+    }
+
+    .back-btn:hover {
+      background: #222236;
+      border-color: rgba(108,92,231,.25);
+    }
+
+    /* ---- page hero ---- */
+    .page-hero {
+      text-align: center;
+      padding: 40px 0 60px;
+    }
+
+    .page-hero h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .page-hero p {
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+      max-width: 580px;
+      margin: 0 auto;
+    }
+
+    /* ---- toggle ---- */
+    .toggle-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 48px;
+    }
+
+    .toggle-wrap span {
+      font-size: .9rem;
+      color: var(--text-secondary);
+    }
+
+    .toggle-wrap span.active { color: var(--text); font-weight: 600; }
+
+    .toggle {
+      width: 52px;
+      height: 28px;
+      border-radius: 100px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      position: relative;
+      transition: background .3s;
+    }
+
+    .toggle.active { background: var(--accent); border-color: var(--accent); }
+
+    .toggle::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #fff;
+      transition: transform .3s;
+    }
+
+    .toggle.active::after { transform: translateX(24px); }
+
+    .save-badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 100px;
+      font-size: .7rem;
+      font-weight: 600;
+      background: rgba(0,212,170,.12);
+      color: var(--accent2);
+      border: 1px solid rgba(0,212,170,.2);
+      margin-left: 4px;
+    }
+
+    /* ---- pricing grid ---- */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      align-items: start;
+      padding-bottom: 60px;
+    }
+
+    .pricing-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      text-align: left;
+      position: relative;
+      transition: border-color .3s, transform .3s, box-shadow .3s;
+    }
+
+    .pricing-card:hover {
+      border-color: rgba(108,92,231,.25);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 60px rgba(0,0,0,.5);
+    }
+
+    .pricing-card.featured {
+      border-color: var(--accent);
+      transform: scale(1.05);
+    }
+
+    .pricing-card.featured:hover { transform: scale(1.05) translateY(-4px); }
+
+    .pricing-card .popular {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 4px 20px;
+      border-radius: 100px;
+      font-size: .75rem;
+      font-weight: 600;
+      background: linear-gradient(135deg, var(--accent), #8b7cf7);
+      color: #fff;
+      white-space: nowrap;
+    }
+
+    .pricing-card h4 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .pricing-card .sub {
+      font-size: .85rem;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+
+    .pricing-card .price {
+      font-size: 2.8rem;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+
+    .pricing-card .price span {
+      font-size: 1rem;
+      font-weight: 400;
+      color: var(--text-secondary);
+    }
+
+    .pricing-card hr {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 24px 0;
+    }
+
+    .pricing-card ul {
+      list-style: none;
+      margin-bottom: 28px;
+    }
+
+    .pricing-card li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: .9rem;
+      color: var(--text-secondary);
+      padding: 6px 0;
+    }
+
+    .pricing-card li::before {
+      content: "";
+      width: 18px;
+      height: 18px;
+      background: var(--accent2);
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E") center/contain no-repeat;
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E") center/contain no-repeat;
+      flex-shrink: 0;
+    }
+
+    .pricing-card .btn { width: 100%; justify-content: center; }
+
+    /* ---- buttons ---- */
+    @property --angle {
+      syntax: '<angle>';
+      inherits: true;
+      initial-value: 0deg;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 36px;
+      border-radius: 100px;
+      font-weight: 600;
+      font-size: .95rem;
+      cursor: pointer;
+      border: none;
+      text-decoration: none;
+      transition: transform .25s, box-shadow .25s;
+      will-change: transform;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-primary {
+      position: relative;
+      background: #0a0a0f;
+      color: #fff;
+      isolation: isolate;
+      border: none;
+    }
+
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: conic-gradient(from var(--angle), #4285f4, #9b72cb, #d96570, #f9ab00, #34a853, #4285f4);
+      animation: rotateGlow 3s linear infinite;
+      z-index: -1;
+      filter: blur(6px);
+    }
+
+    .btn-primary::after {
+      content: '';
+      position: absolute;
+      inset: 2px;
+      border-radius: inherit;
+      background: #0a0a0f;
+      z-index: -1;
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 0 24px rgba(66,133,244,.25), 0 0 48px rgba(155,114,203,.15);
+    }
+
+    @keyframes rotateGlow {
+      to { --angle: 360deg; }
+    }
+
+    .btn-secondary {
+      background: var(--bg-elevated);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover { background: #222236; }
+
+    /* ---- faq ---- */
+    .faq-section {
+      padding: 80px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .faq-section h2 {
+      text-align: center;
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 700;
+      margin-bottom: 40px;
+    }
+
+    .faq-grid {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .faq-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .faq-q {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 20px;
+      background: none;
+      border: none;
+      color: var(--text);
+      font-size: .95rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      transition: background .2s;
+    }
+
+    .faq-q:hover { background: rgba(255,255,255,.02); }
+
+    .faq-q .icon {
+      font-size: 1.1rem;
+      transition: transform .3s;
+      color: var(--text-secondary);
+    }
+
+    .faq-item.open .faq-q .icon { transform: rotate(45deg); }
+
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .3s ease, padding .3s ease;
+      padding: 0 20px;
+      font-size: .88rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    .faq-item.open .faq-a {
+      max-height: 200px;
+      padding: 0 20px 18px;
+    }
+
+    /* ---- cta ---- */
+    .cta-section {
+      padding: 100px 0;
+      text-align: center;
+    }
+
+    .cta-box {
+      background: linear-gradient(135deg, rgba(108,92,231,.08), rgba(0,212,170,.05));
+      border: 1px solid rgba(108,92,231,.2);
+      border-radius: 24px;
+      padding: 80px 40px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-box h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .cta-box p {
+      color: var(--text-secondary);
+      max-width: 520px;
+      margin: 0 auto 36px;
+      font-size: 1.05rem;
+    }
+
+    .cta-box .btn-group { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+    /* ---- footer ---- */
+    footer {
+      margin-top: auto;
+      border-top: 1px solid var(--border);
+      padding: 32px 0;
+      text-align: center;
+    }
+
+    footer p { font-size: .85rem; color: var(--text-secondary); }
+
+    /* ---- responsive ---- */
+    @media (max-width: 1024px) {
+      .pricing-grid { grid-template-columns: repeat(2, 1fr); }
+      .pricing-card.featured { transform: none; }
+      .pricing-card.featured:hover { transform: translateY(-4px); }
+    }
+
+    @media (max-width: 768px) {
+      .top-bar { flex-direction: column; gap: 16px; }
+      .pricing-grid { grid-template-columns: 1fr; }
+      .pricing-card.featured { transform: none; }
+      .cta-box { padding: 48px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="top-bar">
+      <div class="logo">Template<span>OS</span></div>
+      <a href="index.html" class="back-btn">&larr; Back to Home</a>
+    </div>
+
+    <div class="page-hero">
+      <h1>Simple, transparent pricing</h1>
+      <p>One price for every plan. No hidden fees. All future updates included. Cancel anytime.</p>
+    </div>
+
+    <div class="toggle-wrap">
+      <span class="active" id="monthlyLabel">Monthly</span>
+      <div class="toggle" id="billingToggle"></div>
+      <span id="yearlyLabel">Yearly <span class="save-badge">Save 20%</span></span>
+    </div>
+
+    <div class="pricing-grid" id="pricingGrid">
+      <div class="pricing-card">
+        <h4>Starter</h4>
+        <p class="sub">For side projects &amp; prototypes</p>
+        <div class="price" data-monthly="$19" data-yearly="$182">$19 <span>/mo</span></div>
+        <hr/>
+        <ul>
+          <li>5 template downloads / mo</li>
+          <li>HTML + CSS export</li>
+          <li>Basic AI generation</li>
+          <li>Community support</li>
+        </ul>
+        <a href="index.html#cta" class="btn btn-secondary">Get Started</a>
+      </div>
+      <div class="pricing-card featured">
+        <span class="popular">Most popular</span>
+        <h4>Pro</h4>
+        <p class="sub">For founders &amp; freelancers</p>
+        <div class="price" data-monthly="$49" data-yearly="$470">$49 <span>/mo</span></div>
+        <hr/>
+        <ul>
+          <li>Unlimited downloads</li>
+          <li>HTML + CSS + React + Next.js</li>
+          <li>Advanced AI generation</li>
+          <li>Priority support</li>
+          <li>Commercial license</li>
+        </ul>
+        <a href="index.html#cta" class="btn btn-primary">✦ Get Started</a>
+      </div>
+      <div class="pricing-card">
+        <h4>Team</h4>
+        <p class="sub">For studios &amp; agencies</p>
+        <div class="price" data-monthly="$99" data-yearly="$950">$99 <span>/mo</span></div>
+        <hr/>
+        <ul>
+          <li>Everything in Pro</li>
+          <li>Team workspaces (5 seats)</li>
+          <li>Custom brand library</li>
+          <li>API access</li>
+          <li>Dedicated account manager</li>
+        </ul>
+        <a href="index.html#cta" class="btn btn-secondary">Get Started</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- faq -->
+  <section class="faq-section">
+    <div class="container">
+      <h2>Frequently asked questions</h2>
+      <div class="faq-grid">
+        <div class="faq-item">
+          <button class="faq-q">Can I switch plans anytime?<span class="icon">+</span></button>
+          <div class="faq-a">Yes, you can upgrade or downgrade your plan at any time. If you upgrade, you'll be charged the prorated difference. Downgrades take effect at the end of your billing cycle.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Is there a free trial?<span class="icon">+</span></button>
+          <div class="faq-a">Absolutely. Every plan comes with a 14-day free trial, no credit card required. You get full access to all features during the trial period.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Can I export templates to any framework?<span class="icon">+</span></button>
+          <div class="faq-a">Yes. Depending on your plan, you can export to HTML/CSS, React, Next.js, and more. Pro and Team plans include all export formats.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">What happens if I cancel?<span class="icon">+</span></button>
+          <div class="faq-a">You keep access to your account and previously downloaded templates forever. You just won't be billed again after the current period ends.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Do you offer student or nonprofit discounts?<span class="icon">+</span></button>
+          <div class="faq-a">Yes, we offer 50% off for verified students and 30% off for registered nonprofits. Contact our support team to apply.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- cta -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-box">
+        <h2>Start shipping beautiful<br/>landing pages today</h2>
+        <p>Join 12,000+ creators using TemplateOS to launch faster, convert better, and sleep easier.</p>
+        <div class="btn-group">
+          <a href="index.html" class="btn btn-primary">✦ Get Started Free</a>
+          <a href="index.html" class="btn btn-secondary">Book a Demo</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 TemplateOS. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    const toggle = document.getElementById('billingToggle');
+    const monthlyLabel = document.getElementById('monthlyLabel');
+    const yearlyLabel = document.getElementById('yearlyLabel');
+    const prices = document.querySelectorAll('.pricing-card .price');
+
+    toggle.addEventListener('click', function() {
+      const isYearly = toggle.classList.toggle('active');
+      monthlyLabel.classList.toggle('active', !isYearly);
+      yearlyLabel.classList.toggle('active', isYearly);
+
+      prices.forEach(function(el) {
+        if (isYearly) {
+          el.innerHTML = '$' + el.dataset.yearly + ' <span>/yr</span>';
+        } else {
+          el.innerHTML = el.dataset.monthly + ' <span>/mo</span>';
+        }
+      });
+    });
+
+    document.querySelectorAll('.faq-q').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var item = btn.parentElement;
+        var open = item.classList.contains('open');
+        document.querySelectorAll('.faq-item.open').forEach(function(el) { el.classList.remove('open'); });
+        if (!open) item.classList.add('open');
+      });
+    });
+  </script>
+</body>
+</html>

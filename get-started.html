@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Get Started — TemplateOS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #0a0a0f;
+      --bg-card: #111118;
+      --bg-elevated: #181822;
+      --border: #1e1e2e;
+      --text: #e4e4ed;
+      --text-secondary: #8a8a9e;
+      --accent: #6c5ce7;
+      --accent2: #00d4aa;
+      --radius: 14px;
+      --radius-sm: 8px;
+      --max-w: 1100px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 40px;
+    }
+
+    .logo { font-size: 1.4rem; font-weight: 800; letter-spacing: -.5px; }
+    .logo span { color: var(--accent2); }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 22px;
+      border-radius: 100px;
+      font-size: .88rem;
+      font-weight: 500;
+      color: var(--text);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      transition: background .25s, border-color .25s;
+    }
+    .back-btn:hover { background: #222236; border-color: rgba(108,92,231,.25); }
+
+    .page-hero { text-align: center; padding: 40px 0 50px; }
+    .page-hero h1 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; margin-bottom: 12px; }
+    .page-hero p { color: var(--text-secondary); font-size: 1.05rem; max-width: 560px; margin: 0 auto; }
+
+    .order-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 100px;
+    }
+
+    /* ---- order form ---- */
+    .form-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px;
+    }
+
+    .form-box h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .form-box .form-sub {
+      font-size: .85rem;
+      color: var(--text-secondary);
+      margin-bottom: 28px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: .85rem;
+      font-weight: 500;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-family: inherit;
+      font-size: .9rem;
+      outline: none;
+      transition: border-color .25s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 90px;
+    }
+
+    .form-group select {
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='%238a8a9e'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .price-summary {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 20px;
+      margin-top: 8px;
+    }
+
+    .price-summary .row {
+      display: flex;
+      justify-content: space-between;
+      font-size: .88rem;
+      padding: 4px 0;
+    }
+
+    .price-summary .row.total {
+      border-top: 1px solid var(--border);
+      margin-top: 8px;
+      padding-top: 12px;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .price-summary .row.total span:last-child {
+      color: var(--accent2);
+    }
+
+    /* ---- buttons ---- */
+    @property --angle {
+      syntax: '<angle>'; inherits: true; initial-value: 0deg;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 36px;
+      border-radius: 100px;
+      font-weight: 600;
+      font-size: .95rem;
+      cursor: pointer;
+      border: none;
+      text-decoration: none;
+      transition: transform .25s, box-shadow .25s;
+      font-family: inherit;
+      will-change: transform;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:disabled { opacity: .5; cursor: not-allowed; transform: none !important; }
+
+    .btn-primary {
+      position: relative;
+      background: #0a0a0f;
+      color: #fff;
+      isolation: isolate;
+      border: none;
+      width: 100%;
+      justify-content: center;
+    }
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: conic-gradient(from var(--angle), #4285f4, #9b72cb, #d96570, #f9ab00, #34a853, #4285f4);
+      animation: rotateGlow 3s linear infinite;
+      z-index: -1;
+      filter: blur(6px);
+    }
+    .btn-primary::after {
+      content: '';
+      position: absolute;
+      inset: 2px;
+      border-radius: inherit;
+      background: #0a0a0f;
+      z-index: -1;
+    }
+    .btn-primary:hover { box-shadow: 0 0 24px rgba(66,133,244,.25), 0 0 48px rgba(155,114,203,.15); }
+    @keyframes rotateGlow { to { --angle: 360deg; } }
+
+    .success-msg {
+      display: none;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .success-msg.show { display: block; }
+
+    .success-msg .check {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: rgba(0,212,170,.12);
+      border: 2px solid var(--accent2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      margin: 0 auto 20px;
+      color: var(--accent2);
+    }
+
+    .success-msg h3 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .success-msg p {
+      color: var(--text-secondary);
+      font-size: .92rem;
+    }
+
+    .form-box form.hidden { display: none; }
+
+    /* ---- live chat ---- */
+    .chat-section {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .chat-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .chat-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-elevated);
+    }
+
+    .chat-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent2);
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: .4; }
+    }
+
+    .chat-header .info h4 { font-size: .95rem; font-weight: 600; }
+    .chat-header .info span { font-size: .78rem; color: var(--text-secondary); }
+
+    .chat-messages {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-height: 320px;
+      max-height: 400px;
+    }
+
+    .msg {
+      max-width: 80%;
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-size: .88rem;
+      line-height: 1.6;
+      animation: msgIn .3s ease;
+    }
+
+    @keyframes msgIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .msg.support {
+      align-self: flex-start;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-bottom-left-radius: 4px;
+    }
+
+    .msg.user {
+      align-self: flex-end;
+      background: linear-gradient(135deg, rgba(108,92,231,.25), rgba(0,212,170,.12));
+      border: 1px solid rgba(108,92,231,.2);
+      color: var(--text);
+      border-bottom-right-radius: 4px;
+    }
+
+    .msg .time {
+      display: block;
+      font-size: .68rem;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    .chat-input-area {
+      display: flex;
+      gap: 10px;
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-elevated);
+    }
+
+    .chat-input-area input {
+      flex: 1;
+      padding: 10px 16px;
+      border-radius: 100px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: .88rem;
+      outline: none;
+    }
+
+    .chat-input-area input:focus { border-color: var(--accent); }
+
+    .chat-input-area .send-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background .2s;
+      flex-shrink: 0;
+    }
+
+    .chat-input-area .send-btn:hover { background: #7c6df7; }
+
+    .chat-quick {
+      display: flex;
+      gap: 8px;
+      padding: 12px 20px;
+      flex-wrap: wrap;
+      border-top: 1px solid var(--border);
+    }
+
+    .chat-quick button {
+      padding: 6px 14px;
+      border-radius: 100px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text-secondary);
+      font-size: .78rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: border-color .2s, color .2s;
+    }
+
+    .chat-quick button:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .chat-input-area input:disabled,
+    .chat-quick button:disabled { opacity: .4; cursor: not-allowed; }
+
+    /* ---- footer ---- */
+    footer { margin-top: auto; border-top: 1px solid var(--border); padding: 32px 0; text-align: center; }
+    footer p { font-size: .85rem; color: var(--text-secondary); }
+
+    @media (max-width: 900px) {
+      .order-layout { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .top-bar { flex-direction: column; gap: 16px; text-align: center; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="top-bar">
+      <div class="logo">Template<span>OS</span></div>
+      <a href="index.html" class="back-btn">&larr; Back to Home</a>
+    </div>
+
+    <div class="page-hero">
+      <h1>Get started with TemplateOS</h1>
+      <p>Choose your plan, pick your templates, and start shipping in minutes. Our team is here to help you every step of the way.</p>
+    </div>
+
+    <div class="order-layout">
+      <!-- left: order form -->
+      <div class="form-box">
+        <div id="orderForm">
+          <h3>Order details</h3>
+          <p class="form-sub">Fill in your details and we'll set everything up for you.</p>
+          <form id="orderFormEl">
+            <div class="form-group">
+              <label>Full name</label>
+              <input type="text" id="nameInput" placeholder="e.g. Jenna Morales" required />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="emailInput" placeholder="you@example.com" required />
+              </div>
+              <div class="form-group">
+                <label>Plan</label>
+                <select id="planSelect">
+                  <option value="19">Starter — $19/mo</option>
+                  <option value="49" selected>Pro — $49/mo</option>
+                  <option value="99">Team — $99/mo</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Template preference (optional)</label>
+              <select id="templateSelect">
+                <option value="">Any — surprise me</option>
+                <option value="Vanta">Vanta — Dark SaaS</option>
+                <option value="Lumina">Lumina — Bright Startup</option>
+                <option value="Atlas">Atlas — B2B Agency</option>
+                <option value="Nova">Nova — Portfolio</option>
+                <option value="Pulse">Pulse — E-commerce</option>
+                <option value="Aether">Aether — Agency Video</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Project description (optional)</label>
+              <textarea id="descInput" placeholder="Tell us about your brand, audience, and any specific requirements..."></textarea>
+            </div>
+
+            <div class="price-summary" id="priceSummary">
+              <div class="row"><span>Plan</span><span id="planLabel">Pro</span></div>
+              <div class="row"><span>Billing</span><span>Monthly</span></div>
+              <div class="row total"><span>Total</span><span id="totalPrice">$49/mo</span></div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" id="submitBtn">✦ Place Order</button>
+          </form>
+        </div>
+
+        <div class="success-msg" id="successMsg">
+          <div class="check">&#10003;</div>
+          <h3>Order placed successfully!</h3>
+          <p>Welcome to TemplateOS. We've sent a confirmation to your email. Our team will reach out within 24 hours to get you set up. In the meantime, feel free to chat with us!</p>
+        </div>
+      </div>
+
+      <!-- right: live chat -->
+      <div class="chat-section">
+        <div class="chat-box">
+          <div class="chat-header">
+            <div class="chat-dot"></div>
+            <div class="info">
+              <h4>TemplateOS Live Support</h4>
+              <span>We typically reply in under 5 minutes</span>
+            </div>
+          </div>
+
+          <div class="chat-messages" id="chatMessages">
+            <div class="msg support">
+              Hi there! Welcome to TemplateOS. How can I help you today?
+              <span class="time">Just now</span>
+            </div>
+          </div>
+
+          <div class="chat-quick" id="quickReplies">
+            <button data-msg="What plans do you offer?">Plans &amp; pricing</button>
+            <button data-msg="Can I try before I buy?">Free trial</button>
+            <button data-msg="What frameworks can I export to?">Export formats</button>
+            <button data-msg="Can I switch plans later?">Switch plans</button>
+          </div>
+
+          <div class="chat-input-area">
+            <input type="text" id="chatInput" placeholder="Type your message..." />
+            <button class="send-btn" id="sendBtn">&#10148;</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container"><p>&copy; 2026 TemplateOS. All rights reserved.</p></div>
+  </footer>
+
+  <script>
+    // ── order form ──
+    const form = document.getElementById('orderFormEl');
+    const planSelect = document.getElementById('planSelect');
+    const planLabel = document.getElementById('planLabel');
+    const totalPrice = document.getElementById('totalPrice');
+    const submitBtn = document.getElementById('submitBtn');
+    const orderFormDiv = document.getElementById('orderForm');
+    const successMsg = document.getElementById('successMsg');
+
+    const planNames = { '19': 'Starter', '49': 'Pro', '99': 'Team' };
+
+    function updatePrice() {
+      const val = planSelect.value;
+      planLabel.textContent = planNames[val] || 'Pro';
+      totalPrice.textContent = '$' + val + '/mo';
+    }
+
+    planSelect.addEventListener('change', updatePrice);
+    updatePrice();
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Processing...';
+      setTimeout(function() {
+        orderFormDiv.querySelector('form').classList.add('hidden');
+        orderFormDiv.querySelector('h3').style.display = 'none';
+        orderFormDiv.querySelector('.form-sub').style.display = 'none';
+        successMsg.classList.add('show');
+        // add system message to chat
+        addChatMsg('support', 'Your order has been received! A confirmation has been sent to your email. Is there anything else I can help you with?');
+      }, 1500);
+    });
+
+    // ── live chat ──
+    const chatMessages = document.getElementById('chatMessages');
+    const chatInput = document.getElementById('chatInput');
+    const sendBtn = document.getElementById('sendBtn');
+
+    const autoReplies = {
+      'what plans do you offer': 'We offer three plans: Starter ($19/mo — 5 downloads), Pro ($49/mo — unlimited downloads, all export formats), and Team ($99/mo — everything in Pro plus team workspaces, custom brand library, and API access). You can see full details on our <a href="pricing.html" style="color:#00d4aa;">pricing page</a>!',
+      'can i try before i buy': 'Absolutely! Every plan comes with a 14-day free trial — no credit card required. You get full access to all features during the trial period. Sign up and start exploring right away!',
+      'what frameworks can i export to': 'Depending on your plan, you can export to clean HTML/CSS, React, and Next.js. Pro and Team plans include all formats. Every export is production-ready with proper file structure and framework-specific best practices.',
+      'can i switch plans later': 'Yes, you can upgrade or downgrade anytime. Upgrades are prorated, and downgrades take effect at the end of your current billing cycle. Your data and templates are never affected.',
+      'default': 'Thanks for reaching out! One of our support team members will get back to you shortly. In the meantime, feel free to browse our <a href="templates.html" style="color:#00d4aa;">templates</a> or check out our <a href="features.html" style="color:#00d4aa;">features</a> page.'
+    };
+
+    function getAutoReply(msg) {
+      const lower = msg.toLowerCase();
+      for (var key in autoReplies) {
+        if (lower.includes(key)) return autoReplies[key];
+      }
+      return autoReplies['default'];
+    }
+
+    function addChatMsg(type, text) {
+      var div = document.createElement('div');
+      div.className = 'msg ' + type;
+      var now = new Date();
+      var time = now.getHours().toString().padStart(2, '0') + ':' + now.getMinutes().toString().padStart(2, '0');
+      div.innerHTML = text + '<span class="time">' + time + '</span>';
+      chatMessages.appendChild(div);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function sendMessage() {
+      var text = chatInput.value.trim();
+      if (!text) return;
+      addChatMsg('user', text);
+      chatInput.value = '';
+
+      setTimeout(function() {
+        var reply = getAutoReply(text);
+        addChatMsg('support', reply);
+      }, 600 + Math.random() * 800);
+    }
+
+    sendBtn.addEventListener('click', sendMessage);
+    chatInput.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') sendMessage();
+    });
+
+    document.querySelectorAll('#quickReplies button').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        chatInput.value = btn.dataset.msg;
+        sendMessage();
+      });
+    });
+
+    addChatMsg('support', 'Need help choosing a plan? Just ask — I\'m here to help!');
+  </script>
+</body>
+</html>

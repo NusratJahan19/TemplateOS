@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Features — TemplateOS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #0a0a0f;
+      --bg-card: #111118;
+      --bg-elevated: #181822;
+      --border: #1e1e2e;
+      --text: #e4e4ed;
+      --text-secondary: #8a8a9e;
+      --accent: #6c5ce7;
+      --accent-glow: rgba(108, 92, 231, .35);
+      --accent2: #00d4aa;
+      --radius: 14px;
+      --radius-sm: 8px;
+      --max-w: 1200px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ---- top bar ---- */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 40px;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: -.5px;
+    }
+
+    .logo span { color: var(--accent2); }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 22px;
+      border-radius: 100px;
+      font-size: .88rem;
+      font-weight: 500;
+      color: var(--text);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      text-decoration: none;
+      transition: background .25s, border-color .25s;
+    }
+
+    .back-btn:hover {
+      background: #222236;
+      border-color: rgba(108,92,231,.25);
+    }
+
+    /* ---- page hero ---- */
+    .page-hero {
+      text-align: center;
+      padding: 40px 0 60px;
+    }
+
+    .page-hero h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .page-hero p {
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    /* ---- pillars ---- */
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-bottom: 100px;
+    }
+
+    .pillar {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 40px 32px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: border-color .3s, transform .3s, box-shadow .3s;
+    }
+
+    .pillar:hover {
+      border-color: rgba(108,92,231,.25);
+      transform: translateY(-6px);
+      box-shadow: 0 24px 64px rgba(0,0,0,.5);
+    }
+
+    .pillar::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+    }
+
+    .pillar-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      margin: 0 auto 24px;
+      background: linear-gradient(135deg, rgba(108,92,231,.15), rgba(0,212,170,.08));
+      border: 1px solid rgba(108,92,231,.15);
+    }
+
+    .pillar h3 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .pillar p {
+      font-size: .92rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    /* ---- feature grid ---- */
+    .section-title {
+      text-align: center;
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .section-desc {
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 1rem;
+      max-width: 560px;
+      margin: 0 auto 48px;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      padding-bottom: 100px;
+    }
+
+    .feature-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      display: flex;
+      gap: 20px;
+      transition: border-color .3s, transform .3s, box-shadow .3s;
+    }
+
+    .feature-card:hover {
+      border-color: rgba(108,92,231,.25);
+      transform: translateY(-3px);
+      box-shadow: 0 16px 48px rgba(0,0,0,.4);
+    }
+
+    .feature-card .icon {
+      width: 52px;
+      height: 52px;
+      min-width: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      background: linear-gradient(135deg, rgba(108,92,231,.15), rgba(0,212,170,.08));
+      border: 1px solid rgba(108,92,231,.15);
+    }
+
+    .feature-card h4 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .feature-card p {
+      font-size: .88rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    /* ---- how it works ---- */
+    .how-section {
+      padding: 80px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 80px;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      margin-top: 48px;
+    }
+
+    .step {
+      text-align: center;
+      position: relative;
+    }
+
+    .step:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      top: 28px;
+      right: -12px;
+      width: 24px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+    }
+
+    .step-num {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin: 0 auto 16px;
+      background: linear-gradient(135deg, rgba(108,92,231,.2), rgba(0,212,170,.12));
+      border: 1px solid rgba(108,92,231,.2);
+      color: var(--accent2);
+    }
+
+    .step h4 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .step p {
+      font-size: .82rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* ---- buttons ---- */
+    @property --angle {
+      syntax: '<angle>';
+      inherits: true;
+      initial-value: 0deg;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 36px;
+      border-radius: 100px;
+      font-weight: 600;
+      font-size: .95rem;
+      cursor: pointer;
+      border: none;
+      text-decoration: none;
+      transition: transform .25s, box-shadow .25s;
+      will-change: transform;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-primary {
+      position: relative;
+      background: #0a0a0f;
+      color: #fff;
+      isolation: isolate;
+      border: none;
+    }
+
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: conic-gradient(from var(--angle), #4285f4, #9b72cb, #d96570, #f9ab00, #34a853, #4285f4);
+      animation: rotateGlow 3s linear infinite;
+      z-index: -1;
+      filter: blur(6px);
+    }
+
+    .btn-primary::after {
+      content: '';
+      position: absolute;
+      inset: 2px;
+      border-radius: inherit;
+      background: #0a0a0f;
+      z-index: -1;
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 0 24px rgba(66,133,244,.25), 0 0 48px rgba(155,114,203,.15);
+    }
+
+    @keyframes rotateGlow {
+      to { --angle: 360deg; }
+    }
+
+    .btn-secondary {
+      background: var(--bg-elevated);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover { background: #222236; }
+
+    /* ---- cta ---- */
+    .cta-section {
+      padding: 80px 0 100px;
+      text-align: center;
+    }
+
+    .cta-box {
+      background: linear-gradient(135deg, rgba(108,92,231,.08), rgba(0,212,170,.05));
+      border: 1px solid rgba(108,92,231,.2);
+      border-radius: 24px;
+      padding: 80px 40px;
+    }
+
+    .cta-box h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .cta-box p {
+      color: var(--text-secondary);
+      max-width: 520px;
+      margin: 0 auto 36px;
+      font-size: 1.05rem;
+    }
+
+    .cta-box .btn-group { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+    /* ---- footer ---- */
+    footer {
+      margin-top: auto;
+      border-top: 1px solid var(--border);
+      padding: 32px 0;
+      text-align: center;
+    }
+
+    footer p { font-size: .85rem; color: var(--text-secondary); }
+
+    /* ---- responsive ---- */
+    @media (max-width: 1024px) {
+      .pillars { grid-template-columns: 1fr; }
+      .features-grid { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: repeat(2, 1fr); }
+      .step:not(:last-child)::after { display: none; }
+    }
+
+    @media (max-width: 768px) {
+      .top-bar { flex-direction: column; gap: 16px; }
+      .steps { grid-template-columns: 1fr; }
+      .feature-card { flex-direction: column; }
+      .cta-box { padding: 48px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="top-bar">
+      <div class="logo">Template<span>OS</span></div>
+      <a href="index.html" class="back-btn">&larr; Back to Home</a>
+    </div>
+
+    <div class="page-hero">
+      <h1>Everything you need to ship<br/>landing pages at warp speed</h1>
+      <p>From AI-powered generation to business-ready deployment — TemplateOS gives you a complete design infrastructure that turns your ideas into production-ready pages in minutes.</p>
+    </div>
+
+    <!-- three core pillars -->
+    <div class="pillars">
+      <div class="pillar">
+        <div class="pillar-icon">&#9889;</div>
+        <h3>AI-Powered Creation</h3>
+        <p>Describe your brand, audience, and goal in plain English. Our AI engine instantly generates a fully structured landing page — complete with semantic HTML, optimized CSS, and conversion-focused layout. No prompts engineering required. Iterate in real-time: tweak the tone, swap sections, or regenerate entirely with a single click. The AI learns from your preferences and gets faster with every use.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">&#9998;</div>
+        <h3>Human-Refined Quality</h3>
+        <p>Every AI-generated template passes through a rigorous design review layer. Typography hierarchy, color contrast, spacing rhythm, and visual balance are automatically validated against industry best practices. You get pixel-perfect output that feels hand-crafted — not robotic. Fine-tune any element with clean, readable code. No bloat, no weird class names, no hidden surprises.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">&#128640;</div>
+        <h3>Business-Ready Design</h3>
+        <p>Every template ships with proven conversion architecture: strategic header hierarchy, social proof placement, urgency triggers, FOMO elements, and clear call-to-action paths. Built-in SEO meta tags, Open Graph support, and structured data make your page discoverable from day one. Lighthouse scores of 95+ out of the box. Your landing page is ready to publish the moment you hit export.</p>
+      </div>
+    </div>
+
+    <!-- detailed features -->
+    <h2 class="section-title">Every feature built for speed</h2>
+    <p class="section-desc">We don't just generate templates — we give you a complete design infrastructure that eliminates repetitive work and lets you focus on what matters.</p>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="icon">&#128221;</div>
+        <div>
+          <h4>Natural Language Prompts</h4>
+          <p>Describe your page in plain English — "a modern SaaS landing page for a fintech startup with a dark theme" — and the AI handles the rest. No technical knowledge needed. Add constraints like "must have a testimonial section" or "keep it under 5 sections" and the AI adapts instantly.</p>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="icon">&#127912;</div>
+        <div>
+          <h4>Smart Style System</h4>
+          <p>Define your brand colors, fonts, and spacing once. Every template matches your brand guidelines automatically. Change a single variable and the entire page updates in real-time. No hunting through CSS files for hardcoded values.</p>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="icon">&#128752;</div>
+        <div>
+          <h4>Sub-100ms Performance</h4>
+          <p>Every template is optimized for Core Web Vitals from the start. Minimal CSS, lazy-loaded images, preconnect hints, and critical CSS inlining. You get Lighthouse scores of 95+ without touching a single performance setting.</p>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="icon">&#128279;</div>
+        <div>
+          <h4>SEO Foundation Built In</h4>
+          <p>Semantic HTML5 structure, proper heading hierarchy, Open Graph tags, Twitter Cards, JSON-LD structured data, and auto-generated sitemaps. Every template ships SEO-ready so you're indexed and discoverable from day one.</p>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="icon">&#128230;</div>
+        <div>
+          <h4>Multi-Format Export</h4>
+          <p>Export to clean HTML/CSS, React components, or Next.js pages. Each format produces production-ready code with proper file structure, component separation, and framework-specific best practices. Deploy to Vercel, Netlify, or any static host with zero setup.</p>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="icon">&#128101;</div>
+        <div>
+          <h4>Conversion-Optimized Layouts</h4>
+          <p>Every layout follows proven CRO patterns: progressive disclosure, social proof near CTAs, contrast-driven button placement, and scannable content grids. A/B test different layouts generated from the same prompt to find what converts best for your audience.</p>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="icon">&#128260;</div>
+        <div>
+          <h4>Real-Time Collaboration</h4>
+          <p>Share a live preview link with your team, collect feedback with inline comments, and see changes applied in real time. No more back-and-forth screenshots or "can you move that button 3px left?" conversations.</p>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="icon">&#128274;</div>
+        <div>
+          <h4>Version History & Rollback</h4>
+          <p>Every change is saved automatically with full version history. Compare versions side-by-side, restore any previous state with one click, or branch off an older version to explore a different direction without losing your main work.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- how it works -->
+  <section class="how-section">
+    <div class="container">
+      <h2 class="section-title">How it works</h2>
+      <p class="section-desc">From idea to published page in under 5 minutes. No design skills, no coding, no hassle.</p>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h4>Describe your vision</h4>
+          <p>Tell the AI about your brand, audience, and what you want to achieve. Be as specific or as broad as you like.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h4>AI generates your page</h4>
+          <p>In under 30 seconds, you get a fully structured landing page with design, copy, and layout tailored to your input.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h4>Tweak & refine</h4>
+          <p>Use natural language to make changes. "Make the hero bolder" or "Add a pricing table" — no manual coding required.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <h4>Export & deploy</h4>
+          <p>Export to your preferred framework and deploy instantly. You own the code 100%. No lock-in, no hidden fees.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- cta -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-box">
+        <h2>Ready to ship faster?</h2>
+        <p>Join 12,000+ creators who use TemplateOS to launch beautiful, high-converting landing pages in minutes instead of days.</p>
+        <div class="btn-group">
+          <a href="index.html" class="btn btn-primary">✦ Get Started Free</a>
+          <a href="templates.html" class="btn btn-secondary">Browse Templates</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 TemplateOS. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

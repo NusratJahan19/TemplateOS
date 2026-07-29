@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TemplateOS — AI Landing Pages</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #0a0a0f;
+      --bg-card: #111118;
+      --bg-elevated: #181822;
+      --border: #1e1e2e;
+      --text: #e4e4ed;
+      --text-secondary: #8a8a9e;
+      --accent: #6c5ce7;
+      --accent-glow: rgba(108, 92, 231, .35);
+      --accent2: #00d4aa;
+      --radius: 14px;
+      --radius-sm: 8px;
+      --max-w: 1200px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* ---- ambient bg ---- */
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .page { position: relative; z-index: 1; }
+
+    /* ---- ambient light orbs ---- */
+    .light-orbs {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .light-orbs .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: .12;
+      animation: orbFloat 12s ease-in-out infinite alternate;
+    }
+
+    .light-orbs .orb:nth-child(1) {
+      width: 500px;
+      height: 500px;
+      background: var(--accent);
+      top: -10%;
+      left: -5%;
+      animation-duration: 14s;
+    }
+
+    .light-orbs .orb:nth-child(2) {
+      width: 400px;
+      height: 400px;
+      background: var(--accent2);
+      bottom: -8%;
+      right: -5%;
+      animation-duration: 16s;
+      animation-delay: -4s;
+    }
+
+    .light-orbs .orb:nth-child(3) {
+      width: 350px;
+      height: 350px;
+      background: #f0a;
+      top: 40%;
+      right: 10%;
+      animation-duration: 18s;
+      animation-delay: -8s;
+      opacity: .08;
+    }
+
+    @keyframes orbFloat {
+      0% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(40px, -30px) scale(1.1); }
+      66% { transform: translate(-20px, 40px) scale(.95); }
+      100% { transform: translate(30px, -20px) scale(1.05); }
+    }
+
+    /* ---- section light accents ---- */
+    .section-glow {
+      position: relative;
+    }
+
+    .section-glow::before {
+      content: '';
+      position: absolute;
+      top: -60px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 600px;
+      height: 120px;
+      background: radial-gradient(ellipse, rgba(108,92,231,.08) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ---- utilities ---- */
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 16px;
+      border-radius: 100px;
+      font-size: .8rem;
+      font-weight: 500;
+      background: linear-gradient(135deg, rgba(108,92,231,.15), rgba(0,212,170,.1));
+      border: 1px solid rgba(108,92,231,.2);
+      color: var(--accent2);
+      letter-spacing: .3px;
+      backdrop-filter: blur(4px);
+    }
+
+    .section-label {
+      display: inline-block;
+      font-size: .75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--accent2);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .section-title .glow-text {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 0 30px rgba(108,92,231,.2));
+    }
+
+    .section-desc {
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+      max-width: 600px;
+      line-height: 1.7;
+      text-align: center;
+      margin: 0 auto;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 36px;
+      border-radius: 100px;
+      font-weight: 600;
+      font-size: .95rem;
+      cursor: pointer;
+      border: none;
+      text-decoration: none;
+      transition: transform .25s, box-shadow .25s;
+      will-change: transform;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    @property --angle {
+      syntax: '<angle>';
+      inherits: true;
+      initial-value: 0deg;
+    }
+
+    .btn-primary {
+      position: relative;
+      background: #0a0a0f;
+      color: #fff;
+      isolation: isolate;
+      border: none;
+    }
+
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: conic-gradient(from var(--angle), #4285f4, #9b72cb, #d96570, #f9ab00, #34a853, #4285f4);
+      animation: rotateGlow 3s linear infinite;
+      z-index: -1;
+      filter: blur(6px);
+    }
+
+    .btn-primary::after {
+      content: '';
+      position: absolute;
+      inset: 2px;
+      border-radius: inherit;
+      background: #0a0a0f;
+      z-index: -1;
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 0 24px rgba(66,133,244,.25), 0 0 48px rgba(155,114,203,.15);
+    }
+
+    @keyframes rotateGlow {
+      to { --angle: 360deg; }
+    }
+
+    .btn-secondary {
+      background: var(--bg-elevated);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover { background: #222236; }
+
+    /* ---- nav ---- */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 16px 0;
+      backdrop-filter: blur(16px);
+      background: rgba(10,10,15,.6);
+      border-bottom: 1px solid transparent;
+      transition: border-color .3s;
+    }
+
+    nav.scrolled { border-color: var(--border); }
+
+    nav .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: -.5px;
+    }
+
+    .logo span { color: var(--accent2); }
+
+    .nav-links { display: flex; gap: 32px; align-items: center; }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: .9rem;
+      font-weight: 500;
+      transition: color .25s;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .nav-cta {
+      padding: 10px 24px;
+      font-size: .85rem;
+    }
+
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--text); border-radius: 2px; transition: .3s; }
+
+    /* ---- hero ---- */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 24px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 800px;
+      height: 800px;
+      background: radial-gradient(circle, rgba(108,92,231,.08) 0%, rgba(0,212,170,.04) 30%, transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: -20%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 900px;
+      height: 300px;
+      background: radial-gradient(ellipse, rgba(108,92,231,.06) 0%, transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero-content { max-width: 820px; }
+
+    .hero .badge { margin-bottom: 24px; }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4.2rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -1.5px;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 .gradient {
+      background: linear-gradient(135deg, var(--accent), var(--accent2), #f0a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 0 40px rgba(108,92,231,.3)) drop-shadow(0 0 80px rgba(0,212,170,.15));
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: var(--text-secondary);
+      max-width: 580px;
+      margin: 0 auto 40px;
+      line-height: 1.7;
+    }
+
+    .hero-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+    .hero-stats {
+      display: flex;
+      gap: 48px;
+      justify-content: center;
+      margin-top: 60px;
+      padding-top: 40px;
+      border-top: 1px solid var(--border);
+    }
+
+    .hero-stats div { text-align: center; }
+
+    .hero-stats strong {
+      display: block;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .hero-stats span {
+      font-size: .85rem;
+      color: var(--text-secondary);
+    }
+
+    /* ---- preview ---- */
+    .preview-section {
+      padding: 80px 0;
+      text-align: center;
+    }
+
+    .preview-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 48px;
+    }
+
+    .preview-card {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      transition: border-color .3s, transform .3s;
+    }
+
+    .preview-card:hover {
+      border-color: rgba(108,92,231,.3);
+      transform: scale(1.02);
+    }
+
+    .preview-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .preview-card .tag {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      padding: 4px 12px;
+      border-radius: 100px;
+      font-size: .7rem;
+      font-weight: 600;
+      background: rgba(24,24,34,.85);
+      backdrop-filter: blur(4px);
+      border: 1px solid var(--border);
+      color: var(--accent2);
+      z-index: 2;
+    }
+
+    /* ---- why + marketplace combo ---- */
+    .combo-section {
+      padding: 100px 0;
+      text-align: center;
+    }
+
+    .combo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      text-align: left;
+      margin-top: 48px;
+      align-items: center;
+    }
+
+    .combo-col .col-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .combo-col .col-header .col-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(108,92,231,.15), rgba(0,212,170,.08));
+      border: 1px solid rgba(108,92,231,.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+    }
+
+    .combo-col .col-header h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .combo-col .col-desc {
+      font-size: .88rem;
+      color: var(--text-secondary);
+      margin-bottom: 24px;
+      line-height: 1.6;
+    }
+
+    .why-mini-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .why-mini {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 18px;
+      transition: border-color .3s, transform .3s;
+    }
+
+    .why-mini:hover {
+      border-color: rgba(108,92,231,.2);
+      transform: translateY(-2px);
+    }
+
+    .why-mini .mini-icon {
+      font-size: 1.1rem;
+      margin-bottom: 6px;
+    }
+
+    .why-mini h4 {
+      font-size: .88rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .why-mini p {
+      font-size: .78rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .why-mini .stat {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 2px 10px;
+      border-radius: 100px;
+      font-size: .7rem;
+      font-weight: 600;
+      background: rgba(0,212,170,.08);
+      border: 1px solid rgba(0,212,170,.15);
+      color: var(--accent2);
+    }
+
+    .market-mini-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .market-card {
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      transition: border-color .3s, transform .3s;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+
+    .market-card:hover {
+      border-color: rgba(108,92,231,.25);
+      transform: translateY(-3px);
+    }
+
+    .market-card .thumb {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+      display: block;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .market-card .info {
+      padding: 12px 14px;
+    }
+
+    .market-card .info h4 {
+      font-size: .82rem;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .market-card .info span {
+      font-size: .74rem;
+      color: var(--text-secondary);
+    }
+
+    .combo-cta {
+      margin-top: 24px;
+      text-align: center;
+    }
+
+    /* ---- testimonials ---- */
+    .testimonials {
+      padding: 100px 0;
+      text-align: center;
+    }
+
+    .testimonials .section-desc { margin: 0 auto 48px; }
+
+    /* ---- pricing ---- */
+    .pricing {
+      padding: 100px 0;
+      text-align: center;
+    }
+
+    .pricing .section-desc { margin: 0 auto 48px; }
+
+    /* ---- cta ---- */
+    .cta-section {
+      padding: 120px 0;
+      text-align: center;
+    }
+
+    .cta-box {
+      background: linear-gradient(135deg, rgba(108,92,231,.08), rgba(0,212,170,.05));
+      border: 1px solid rgba(108,92,231,.2);
+      border-radius: 24px;
+      padding: 80px 40px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-box h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .cta-box p {
+      color: var(--text-secondary);
+      max-width: 520px;
+      margin: 0 auto 36px;
+      font-size: 1.05rem;
+    }
+
+    .cta-box .btn-group { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+    /* ---- contact ---- */
+    .contact-section {
+      padding: 100px 0;
+      text-align: center;
+      border-top: 1px solid var(--border);
+    }
+
+    .contact-section .section-desc { margin: 0 auto 48px; }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      text-align: left;
+    }
+
+    .contact-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      transition: border-color .3s, transform .3s, box-shadow .3s;
+    }
+
+    .contact-card:hover {
+      border-color: rgba(108,92,231,.25);
+      transform: translateY(-3px);
+      box-shadow: 0 16px 48px rgba(0,0,0,.4);
+    }
+
+    .contact-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(108,92,231,.15), rgba(0,212,170,.08));
+      border: 1px solid rgba(108,92,231,.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      margin-bottom: 16px;
+    }
+
+    .contact-card h4 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .contact-card p {
+      font-size: .85rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 14px;
+    }
+
+    .contact-card a {
+      color: var(--accent2);
+      text-decoration: none;
+      font-size: .9rem;
+      font-weight: 500;
+      transition: color .2s;
+    }
+
+    .contact-card a:hover { color: var(--accent); }
+
+    .contact-social {
+      display: flex;
+      gap: 16px;
+    }
+
+    /* ---- footer ---- */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 48px 0;
+    }
+
+    footer .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    footer .logo { font-size: 1.1rem; }
+
+    footer p { font-size: .85rem; color: var(--text-secondary); }
+
+    footer .links { display: flex; gap: 24px; }
+
+    footer .links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: .85rem;
+      transition: color .25s;
+    }
+
+    footer .links a:hover { color: var(--text); }
+
+    /* ---- scroll reveal ---- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ---- responsive ---- */
+    @media (max-width: 1024px) {
+      .preview-grid { grid-template-columns: repeat(2, 1fr); }
+      .pricing-card.featured { transform: none; }
+      .pricing-card.featured:hover { transform: translateY(-4px); }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: rgba(10,10,15,.98);
+        padding: 24px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .hero h1 { font-size: 2.2rem; }
+      .hero-stats { gap: 24px; }
+      .hero-stats strong { font-size: 1.4rem; }
+      .combo-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .why-mini-grid, .market-mini-grid { grid-template-columns: 1fr; }
+      .preview-grid { grid-template-columns: 1fr; }
+      .cta-box { padding: 48px 24px; }
+      footer .container { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ambient canvas -->
+  <canvas id="bg-canvas"></canvas>
+
+  <div class="light-orbs">
+    <div class="orb"></div>
+    <div class="orb"></div>
+    <div class="orb"></div>
+  </div>
+
+  <!-- nav -->
+  <nav id="nav">
+    <div class="container">
+      <div class="logo">Template<span>OS</span></div>
+      <div class="nav-links" id="navLinks">
+        <a href="templates.html">Templates</a>
+        <a href="features.html">Features</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="reviews.html">Reviews</a>
+        <a href="get-started.html" class="btn btn-primary nav-cta">✦ Get Started</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="badge">&#9889; AI-powered · Ship in minutes</div>
+      <h1>Landing pages that<br/><span class="gradient">convert on autopilot</span></h1>
+      <p>Premium AI-generated templates designed for startups, SaaS, and modern brands. Zero design skills required.</p>
+      <div class="hero-actions">
+        <a href="templates.html" class="btn btn-primary">✦ Browse Templates</a>
+        <a href="#preview" class="btn btn-secondary">Live Preview</a>
+      </div>
+      <div class="hero-stats">
+        <div><strong>850+</strong><span>Templates</span></div>
+        <div><strong>12k</strong><span>Creators</span></div>
+        <div><strong>4.9</strong><span>Avg. Rating</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- preview row -->
+  <section class="preview-section section-glow" id="preview">
+    <div class="container reveal">
+      <span class="section-label">Showcase</span>
+      <h2 class="section-title">Built for <span class="glow-text">impact</span></h2>
+      <p class="section-desc" style="margin:0 auto 16px;">Every template is optimized for speed, accessibility, and conversion — straight out of the box.</p>
+      <div class="preview-grid">
+        <div class="preview-card"><span class="tag">SaaS</span><img src="demo/dribbble_01_neotech.jpg" alt="SaaS template preview" loading="lazy"/></div>
+        <div class="preview-card"><span class="tag">Startup</span><img src="demo/dribbble_16_pukka.jpg" alt="Startup template preview" loading="lazy"/></div>
+        <div class="preview-card"><span class="tag">Agency</span><img src="demo/dribbble_14_twoseeds.jpg" alt="Agency template preview" loading="lazy"/></div>
+        <div class="preview-card"><span class="tag">E-commerce</span><img src="demo/dribbble_02_sifted.jpg" alt="E-commerce template preview" loading="lazy"/></div>
+        <div class="preview-card"><span class="tag">Portfolio</span><img src="demo/dribbble_07_hero.jpg" alt="Portfolio template preview" loading="lazy"/></div>
+        <div class="preview-card"><span class="tag">Landing</span><img src="demo/dribbble_09_plantbloom.jpg" alt="Landing template preview" loading="lazy"/></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- why + marketplace -->
+  <section class="combo-section section-glow">
+    <div class="container reveal">
+      <span class="section-label">Why TemplateOS</span>
+      <h2 class="section-title">Why choose our <span class="glow-text">templates</span>?</h2>
+      <p class="section-desc">AI-powered generation meets production-ready design. Here's why 12,000+ creators trust TemplateOS.</p>
+      <div class="combo-grid">
+        <div class="combo-col">
+          <div class="col-header">
+            <div class="col-icon">&#10024;</div>
+            <h3>Built different</h3>
+          </div>
+          <div class="col-desc">Every template is engineered for speed, conversions, and clean code — not just good looks.</div>
+          <div class="why-mini-grid">
+            <div class="why-mini">
+              <div class="mini-icon">&#9889;</div>
+              <h4>AI-Powered</h4>
+              <p>Describe your brand and get a tailored page in 30s. No design skills needed.</p>
+              <span class="stat">30s generation</span>
+            </div>
+            <div class="why-mini">
+              <div class="mini-icon">&#128200;</div>
+              <h4>CRO-First</h4>
+              <p>Proven conversion architecture — hierarchy, social proof, urgency triggers.</p>
+              <span class="stat">23% avg. lift</span>
+            </div>
+            <div class="why-mini">
+              <div class="mini-icon">&#127775;</div>
+              <h4>Clean Code</h4>
+              <p>Semantic, well-structured code. Zero bloat, zero lock-in. Full ownership.</p>
+              <span class="stat">100% yours</span>
+            </div>
+            <div class="why-mini">
+              <div class="mini-icon">&#128640;</div>
+              <h4>Blazing Fast</h4>
+              <p>Sub-100ms Lighthouse scores. Optimized fonts, lazy assets, minimal CSS.</p>
+              <span class="stat">95+ score</span>
+            </div>
+          </div>
+        </div>
+        <div class="combo-col">
+          <div class="col-header">
+            <div class="col-icon">&#128218;</div>
+            <h3>Marketplace</h3>
+          </div>
+          <div class="col-desc">850+ premium templates across every category — SaaS, startup, e-commerce &amp; more.</div>
+          <div class="market-mini-grid">
+            <a href="templates.html" class="market-card">
+              <img class="thumb" src="demo/dribbble_01_neotech.jpg" alt="SaaS template" loading="lazy"/>
+              <div class="info"><h4>Vanta</h4><span>SaaS · $49</span></div>
+            </a>
+            <a href="templates.html" class="market-card">
+              <img class="thumb" src="demo/dribbble_16_pukka.jpg" alt="Startup template" loading="lazy"/>
+              <div class="info"><h4>Lumina</h4><span>Startup · $39</span></div>
+            </a>
+            <a href="templates.html" class="market-card">
+              <img class="thumb" src="demo/dribbble_14_twoseeds.jpg" alt="Agency template" loading="lazy"/>
+              <div class="info"><h4>Atlas</h4><span>Agency · $59</span></div>
+            </a>
+            <a href="templates.html" class="market-card">
+              <img class="thumb" src="demo/dribbble_02_sifted.jpg" alt="E-commerce template" loading="lazy"/>
+              <div class="info"><h4>Pulse</h4><span>E-com · $54</span></div>
+            </a>
+          </div>
+          <div class="combo-cta">
+            <a href="templates.html" class="btn btn-primary">✦ Browse All Templates</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- pricing -->
+  <section class="pricing section-glow" id="pricing">
+    <div class="container reveal">
+      <span class="section-label">Pricing</span>
+      <h2 class="section-title">Simple, transparent</h2>
+      <p class="section-desc">One price. No hidden fees. All future updates included. Cancel anytime.</p>
+      <div style="margin-top: 40px;">
+        <a href="pricing.html" class="btn btn-primary">✦ View Plans &amp; Pricing</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- testimonials -->
+  <section class="testimonials section-glow" id="testimonials">
+    <div class="container reveal">
+      <span class="section-label">Testimonials</span>
+      <h2 class="section-title">Loved by creators</h2>
+      <p class="section-desc">Join thousands of founders, designers, and marketers shipping faster with TemplateOS.</p>
+      <div style="margin-top: 40px;">
+        <a href="reviews.html" class="btn btn-primary">✦ Read All Reviews</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- cta -->
+  <section class="cta-section section-glow" id="cta">
+    <div class="container reveal">
+      <div class="cta-box">
+        <h2>Start shipping beautiful<br/>landing pages today</h2>
+        <p>Join 12,000+ creators using TemplateOS to launch faster, convert better, and sleep easier.</p>
+        <div class="btn-group">
+          <a href="get-started.html" class="btn btn-primary">✦ Get Started Free</a>
+          <a href="get-started.html" class="btn btn-secondary">Book a Demo</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- contact -->
+  <section class="contact-section" id="contact">
+    <div class="container reveal">
+      <span class="section-label">Contact</span>
+      <h2 class="section-title">Get in <span class="glow-text">touch</span></h2>
+      <p class="section-desc" style="margin:0 auto 48px;">Have a question, feedback, or want to partner with us? We'd love to hear from you.</p>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <div class="contact-icon">&#9993;</div>
+          <h4>Email us</h4>
+          <p>Our team typically responds within 24 hours.</p>
+          <a href="mailto:hello@templateos.com">hello@templateos.com</a>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon">&#128172;</div>
+          <h4>Live chat</h4>
+          <p>Chat with our support team in real-time during business hours.</p>
+          <a href="get-started.html">Start a conversation</a>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon">&#128038;</div>
+          <h4>Social</h4>
+          <p>Follow us on Twitter and GitHub for updates, tips, and community highlights.</p>
+          <div class="contact-social">
+            <a href="#">Twitter</a>
+            <a href="#">GitHub</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- footer -->
+  <footer>
+    <div class="container">
+      <div class="logo">Template<span>OS</span></div>
+      <p>&copy; 2026 TemplateOS. All rights reserved.</p>
+      <div class="links">
+        <a href="#">Twitter</a>
+        <a href="#">GitHub</a>
+        <a href="#">Docs</a>
+        <a href="#">Privacy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ── ambient particle canvas ──
+    const canvas = document.getElementById('bg-canvas');
+    const ctx = canvas.getContext('2d');
+    let w, h, particles = [];
+
+    function resize() {
+      w = canvas.width = innerWidth;
+      h = canvas.height = innerHeight;
+    }
+    resize();
+    addEventListener('resize', resize);
+
+    class Particle {
+      constructor() { this.reset(); }
+      reset() {
+        this.x = Math.random() * w;
+        this.y = Math.random() * h;
+        this.vx = (Math.random() - .5) * .35;
+        this.vy = (Math.random() - .5) * .35;
+        this.r = Math.random() * 1.8 + .4;
+        this.alpha = Math.random() * .4 + .1;
+      }
+      update() {
+        this.x += this.vx; this.y += this.vy;
+        if (this.x < 0 || this.x > w) this.vx *= -1;
+        if (this.y < 0 || this.y > h) this.vy *= -1;
+      }
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(108, 92, 231, ${this.alpha})`;
+        ctx.fill();
+      }
+    }
+
+    for (let i = 0; i < 50; i++) particles.push(new Particle());
+
+    let mouseX = -1e5, mouseY = -1e5;
+    addEventListener('mousemove', e => { mouseX = e.clientX; mouseY = e.clientY; });
+    addEventListener('mouseleave', () => { mouseX = -1e5; mouseY = -1e5; });
+
+    function anim() {
+      ctx.clearRect(0, 0, w, h);
+      for (const p of particles) { p.update(); p.draw(); }
+
+      // inter-particle connections
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 140) {
+            ctx.beginPath();
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.strokeStyle = `rgba(108, 92, 231, ${(1 - dist / 140) * .12})`;
+            ctx.lineWidth = .6;
+            ctx.stroke();
+          }
+        }
+      }
+
+      // mouse connection
+      if (mouseX > 0) {
+        for (const p of particles) {
+          const dx = p.x - mouseX, dy = p.y - mouseY;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 180) {
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(mouseX, mouseY);
+            ctx.strokeStyle = `rgba(0, 212, 170, ${(1 - dist / 180) * .25})`;
+            ctx.lineWidth = .8;
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(anim);
+    }
+    anim();
+
+    // ── nav scroll effect ──
+    const nav = document.getElementById('nav');
+    addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', scrollY > 20);
+    });
+
+    // ── hamburger menu ──
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+    hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+    // ── scroll reveal ──
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      }
+    }, { threshold: .15 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  </script>
+</body>
+</html>
